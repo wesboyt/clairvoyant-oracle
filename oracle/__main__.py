@@ -3,6 +3,7 @@
     python -m oracle build  --start 2026-11-12T14:00:00Z --end 2026-11-12T17:00:00Z [--step 1] [--out tape.npz]
     python -m oracle regret --tape tape.npz [--taker-only] [--report results/report.json]
     python -m oracle node   --tape tape.npz --at 2026-11-12T15:00:00Z [--stake 1] [--top 12] [--taker-only]
+    python -m oracle queue  --tape tape.npz [--at 2026-11-12T14:20:00Z] [--horizon 24] [--stakes 1 100 500]
     python -m oracle demo   --tape tape.npz --at 2026-11-12T15:00:00Z --minutes 5 --out docs/data/w1
 """
 import argparse
@@ -13,7 +14,7 @@ import time
 
 import numpy as np
 
-from . import books, lattice as LT, regret as R
+from . import books, lattice as LT, queue_lattice as QLT, regret as R
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(HERE, 'data', 'kalshi')
@@ -122,6 +123,29 @@ def cmd_node(a):
         print('%-12s %-34s %14.6f %14.6f %12.6f %12.6f' % (r['kind'], r['ticker'], r['rho'], r0, q, re))
 
 
+def cmd_queue(a):
+    tape = books.Tape.load(a.tape)
+    j0 = 0 if a.at is None else _layer(tape, a.at)
+    j1 = tape.J if a.end_at is None else min(tape.J, _layer(tape, a.end_at) + 1)
+    out = QLT.compare(
+        tape,
+        j0=j0,
+        j1=j1,
+        stakes=a.stakes,
+        horizon=a.horizon,
+        alpha_cancel=a.alpha_cancel,
+        rung_depth=a.rung_depth,
+        band_bp=a.band_bp,
+        allow_improve=a.allow_improve,
+    )
+    txt = json.dumps(out, indent=1)
+    print(txt)
+    if a.report:
+        os.makedirs(os.path.dirname(os.path.abspath(a.report)), exist_ok=True)
+        with open(a.report, 'w', encoding='utf-8') as fh:
+            fh.write(txt + '\n')
+
+
 def cmd_demo(a):
     """Export one window's arcs for the browser demo: a little-endian binary of parallel arrays + JSON metadata."""
     tape = books.Tape.load(a.tape)
@@ -191,6 +215,18 @@ def main(argv=None):
     p.add_argument('--horizon', type=int, default=30, help='layers after which the capacitated sub-game stops trading')
     p.add_argument('--taker-only', action='store_true')
     p.set_defaults(fn=cmd_node)
+    p = sub.add_parser('queue', help='compare queue-expanded GMF (Q-GMF) against standard instant-maker and taker-only')
+    p.add_argument('--tape', default='tape.npz')
+    p.add_argument('--at', help='start instant (ISO-8601 UTC); default layer 0')
+    p.add_argument('--end-at', help='optional end instant (ISO-8601 UTC); default end of tape')
+    p.add_argument('--horizon', type=int, help='optional trading horizon in layers')
+    p.add_argument('--stakes', type=float, nargs='*', default=[1.0, 100.0, 500.0])
+    p.add_argument('--alpha-cancel', type=float, default=0.25)
+    p.add_argument('--rung-depth', type=int, default=2)
+    p.add_argument('--band-bp', type=int, default=400)
+    p.add_argument('--allow-improve', action='store_true')
+    p.add_argument('--report')
+    p.set_defaults(fn=cmd_queue)
     p = sub.add_parser('demo', help='export a window for the browser demo')
     p.add_argument('--tape', default='tape.npz')
     p.add_argument('--at', required=True)

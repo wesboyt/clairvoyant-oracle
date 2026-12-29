@@ -1,0 +1,296 @@
+{
+ "metals_1415_1s": {
+  "desc": "Gold + silver, 14:13:30-14:16:30 UTC, 1 s (14:15 settlement)",
+  "build_s": 10.44,
+  "solve_s": 63.65,
+  "full_window_marginal": {
+   "taker_only_log_v": 4.420878734701432,
+   "qgmf_no_reprice_log_v": 8.41496623546065,
+   "qgmf_atomic_reprice_log_v": 8.41496623546065,
+   "standard_instant_log_v": 23.33582937303339
+  },
+  "full_window_resting_queue_reprice_uplift": {
+   "shared_queue_nodes": 87750,
+   "strictly_improved_nodes": 1374,
+   "strictly_improved_share": 0.015658119658119658,
+   "median_positive_log_gain": 0.02580894457474603,
+   "max_log_gain": 5.0106352940962555
+  },
+  "full_window_graph_size": {
+   "standard_arcs": 1351171,
+   "qgmf_no_reprice_nodes": 313532,
+   "qgmf_no_reprice_arcs": 1552091,
+   "qgmf_atomic_reprice_nodes": 313532,
+   "qgmf_atomic_reprice_arcs": 1689273,
+   "qgmf_queue_nodes": 88292,
+   "qgmf_pfill_nodes": 1924
+  },
+  "horizon_compare": {
+   "tape": "180 layers x 1 s, 614 markets in 10 series, 110952 cells (613 alive per layer on average)",
+   "j0": 0,
+   "j1": 180,
+   "horizon": 60,
+   "marginal": {
+    "taker_only_log_v": 2.361704981805124,
+    "qgmf_no_reprice_log_v": 3.031207564993844,
+    "qgmf_atomic_reprice_log_v": 3.031207564993844,
+    "standard_instant_log_v": 6.637051113076633
+   },
+   "resting_queue_reprice_uplift": {
+    "shared_queue_nodes": 8034,
+    "strictly_improved_nodes": 343,
+    "strictly_improved_share": 0.042693552402290266,
+    "median_positive_log_gain": 0.02409752970325485,
+    "max_log_gain": 0.36772451521582017
+   },
+   "graph_size": {
+    "standard_arcs": 600315,
+    "qgmf_no_reprice_nodes": 232260,
+    "qgmf_no_reprice_arcs": 620785,
+    "qgmf_atomic_reprice_nodes": 232260,
+    "qgmf_atomic_reprice_arcs": 632585,
+    "qgmf_queue_nodes": 8106,
+    "qgmf_pfill_nodes": 838
+   },
+   "capacitated": {
+    "1": {
+     "taker_only": 10.609024234463314,
+     "qgmf_no_reprice": 20.585215732789006,
+     "qgmf_atomic_reprice": 20.585215732789006,
+     "standard_instant": 378.65757042413935,
+     "queue_haircut_atomic_reprice": 0.9456363285970191,
+     "queue_haircut_no_reprice": 0.9456363285970191,
+     "reprice_uplift": 0.0,
+     "maker_edge_retained_share": 0.02710564027927012
+    },
+    "100": {
+     "taker_only": 9.682978198074025,
+     "qgmf_no_reprice": 14.095704999135624,
+     "qgmf_atomic_reprice": 14.095704999135622,
+     "standard_instant": 37.82411048237373,
+     "queue_haircut_atomic_reprice": 0.6273354529856212,
+     "queue_haircut_no_reprice": 0.6273354529856212,
+     "reprice_uplift": -1.7763568394002505e-15,
+     "maker_edge_retained_share": 0.15680700962851848
+    },
+    "500": {
+     "taker_only": 7.870174359685218,
+     "qgmf_no_reprice": 9.958176605231179,
+     "qgmf_atomic_reprice": 9.958176605231179,
+     "standard_instant": 15.899416820436365,
+     "queue_haircut_atomic_reprice": 0.37367661231250915,
+     "queue_haircut_no_reprice": 0.37367661231250915,
+     "reprice_uplift": 0.0,
+     "maker_edge_retained_share": 0.26004971898066526
+    },
+    "2500": {
+     "taker_only": 5.914812430678538,
+     "qgmf_no_reprice": 6.754418537104881,
+     "qgmf_atomic_reprice": 6.754418537104881,
+     "standard_instant": 8.11850764774357,
+     "queue_haircut_atomic_reprice": 0.16802215010757793,
+     "queue_haircut_no_reprice": 0.16802215010757793,
+     "reprice_uplift": 0.0,
+     "maker_edge_retained_share": 0.38099919622485884
+    }
+   }
+  },
+  "dp_vs_gmf_rel_err_1e6": 1.7144447307475391e-16
+ },
+ "cross_open_5s": {
+  "desc": "Indices, rates, metals, energy, 14:20-14:50 UTC, 5 s (stock open)",
+  "build_s": 35.67,
+  "solve_s": 61.49,
+  "full_window_marginal": {
+   "taker_only_log_v": 22.312100757573017,
+   "qgmf_no_reprice_log_v": 38.52204243617345,
+   "qgmf_atomic_reprice_log_v": 38.52204243617345,
+   "standard_instant_log_v": 99.76200281374385
+  },
+  "full_window_resting_queue_reprice_uplift": {
+   "shared_queue_nodes": 504730,
+   "strictly_improved_nodes": 12711,
+   "strictly_improved_share": 0.025183761615120957,
+   "median_positive_log_gain": 0.05064370495165349,
+   "max_log_gain": 5.25749537202778
+  },
+  "full_window_graph_size": {
+   "standard_arcs": 1256564,
+   "qgmf_no_reprice_nodes": 708868,
+   "qgmf_no_reprice_arcs": 2446482,
+   "qgmf_atomic_reprice_nodes": 708868,
+   "qgmf_atomic_reprice_arcs": 3237388,
+   "qgmf_queue_nodes": 519526,
+   "qgmf_pfill_nodes": 13082
+  },
+  "horizon_compare": {
+   "tape": "360 layers x 5 s, 260 markets in 14 series, 87688 cells (243 alive per layer on average)",
+   "j0": 0,
+   "j1": 360,
+   "horizon": 24,
+   "marginal": {
+    "taker_only_log_v": 3.2786441962058284,
+    "qgmf_no_reprice_log_v": 3.786613627003755,
+    "qgmf_atomic_reprice_log_v": 3.786613627003755,
+    "standard_instant_log_v": 6.903624941522226
+   },
+   "resting_queue_reprice_uplift": {
+    "shared_queue_nodes": 10603,
+    "strictly_improved_nodes": 587,
+    "strictly_improved_share": 0.055361690087711024,
+    "median_positive_log_gain": 0.04713904035563132,
+    "max_log_gain": 0.4307824025756468
+   },
+   "graph_size": {
+    "standard_arcs": 248989,
+    "qgmf_no_reprice_nodes": 187928,
+    "qgmf_no_reprice_arcs": 277247,
+    "qgmf_atomic_reprice_nodes": 187928,
+    "qgmf_atomic_reprice_arcs": 295017,
+    "qgmf_queue_nodes": 10862,
+    "qgmf_pfill_nodes": 806
+   },
+   "capacitated": {
+    "1": {
+     "taker_only": 26.539765581224167,
+     "qgmf_no_reprice": 44.10678506660645,
+     "qgmf_atomic_reprice": 44.10678506660644,
+     "standard_instant": 441.03054522995836,
+     "queue_haircut_atomic_reprice": 0.8999915413033157,
+     "queue_haircut_no_reprice": 0.8999915413033157,
+     "reprice_uplift": -7.105427357601002e-15,
+     "maker_edge_retained_share": 0.04238217192736997
+    },
+    "100": {
+     "taker_only": 20.07061196555639,
+     "qgmf_no_reprice": 24.825468451807787,
+     "qgmf_atomic_reprice": 24.825468451807787,
+     "standard_instant": 55.24116626284984,
+     "queue_haircut_atomic_reprice": 0.5505984009518798,
+     "queue_haircut_no_reprice": 0.5505984009518798,
+     "reprice_uplift": 0.0,
+     "maker_edge_retained_share": 0.13519424362945867
+    },
+    "500": {
+     "taker_only": 16.634507184805674,
+     "qgmf_no_reprice": 18.637468233181522,
+     "qgmf_atomic_reprice": 18.637468233181536,
+     "standard_instant": 26.704905909159436,
+     "queue_haircut_atomic_reprice": 0.3020957161736666,
+     "queue_haircut_no_reprice": 0.30209571617366704,
+     "reprice_uplift": 1.4210854715202004e-14,
+     "maker_edge_retained_share": 0.19889590305217994
+    },
+    "2500": {
+     "taker_only": 14.75875902455576,
+     "qgmf_no_reprice": 15.250334586130363,
+     "qgmf_atomic_reprice": 15.250334586130371,
+     "standard_instant": 17.208535250735988,
+     "queue_haircut_atomic_reprice": 0.11379240801577617,
+     "queue_haircut_no_reprice": 0.11379240801577672,
+     "reprice_uplift": 8.881784197001252e-15,
+     "maker_edge_retained_share": 0.20066141401865614
+    }
+   }
+  },
+  "dp_vs_gmf_rel_err_1e6": 9.665760966532875e-16
+ },
+ "energy_15_5s": {
+  "desc": "Oil + natural gas, 15:00-15:20 UTC, 5 s",
+  "build_s": 6.76,
+  "solve_s": 36.01,
+  "full_window_marginal": {
+   "taker_only_log_v": 7.516919082252989,
+   "qgmf_no_reprice_log_v": 14.479165348968646,
+   "qgmf_atomic_reprice_log_v": 14.479165348968646,
+   "standard_instant_log_v": 38.72458721791012
+  },
+  "full_window_resting_queue_reprice_uplift": {
+   "shared_queue_nodes": 264203,
+   "strictly_improved_nodes": 3207,
+   "strictly_improved_share": 0.012138393583721608,
+   "median_positive_log_gain": 0.0408219945202557,
+   "max_log_gain": 3.241232795080279
+  },
+  "full_window_graph_size": {
+   "standard_arcs": 1602922,
+   "qgmf_no_reprice_nodes": 501164,
+   "qgmf_no_reprice_arcs": 2187274,
+   "qgmf_atomic_reprice_nodes": 501164,
+   "qgmf_atomic_reprice_arcs": 2591056,
+   "qgmf_queue_nodes": 264836,
+   "qgmf_pfill_nodes": 2966
+  },
+  "horizon_compare": {
+   "tape": "240 layers x 5 s, 486 markets in 12 series, 116073 cells (482 alive per layer on average)",
+   "j0": 0,
+   "j1": 240,
+   "horizon": 24,
+   "marginal": {
+    "taker_only_log_v": 3.1487725354045666,
+    "qgmf_no_reprice_log_v": 3.429796863331818,
+    "qgmf_atomic_reprice_log_v": 3.429796863331818,
+    "standard_instant_log_v": 4.16000416845898
+   },
+   "resting_queue_reprice_uplift": {
+    "shared_queue_nodes": 4897,
+    "strictly_improved_nodes": 126,
+    "strictly_improved_share": 0.025730038799264856,
+    "median_positive_log_gain": 0.031902573178431703,
+    "max_log_gain": 0.11778303565638337
+   },
+   "graph_size": {
+    "standard_arcs": 361911,
+    "qgmf_no_reprice_nodes": 238568,
+    "qgmf_no_reprice_arcs": 373195,
+    "qgmf_atomic_reprice_nodes": 238568,
+    "qgmf_atomic_reprice_arcs": 380845,
+    "qgmf_queue_nodes": 5006,
+    "qgmf_pfill_nodes": 200
+   },
+   "capacitated": {
+    "1": {
+     "taker_only": 23.307437960548604,
+     "qgmf_no_reprice": 30.870371208355785,
+     "qgmf_atomic_reprice": 30.870371208355785,
+     "standard_instant": 58.24007673654587,
+     "queue_haircut_atomic_reprice": 0.46994624770155036,
+     "queue_haircut_no_reprice": 0.46994624770155036,
+     "reprice_uplift": 0.0,
+     "maker_edge_retained_share": 0.2165004852998332
+    },
+    "100": {
+     "taker_only": 21.878385899275774,
+     "qgmf_no_reprice": 27.024148668439956,
+     "qgmf_atomic_reprice": 27.024148668439963,
+     "standard_instant": 33.951322744757256,
+     "queue_haircut_atomic_reprice": 0.2040325241050287,
+     "queue_haircut_no_reprice": 0.20403252410502892,
+     "reprice_uplift": 7.105427357601002e-15,
+     "maker_edge_retained_share": 0.4262229509707148
+    },
+    "500": {
+     "taker_only": 18.769379938885486,
+     "qgmf_no_reprice": 21.566268148483985,
+     "qgmf_atomic_reprice": 21.566268148483974,
+     "standard_instant": 23.744321360606733,
+     "queue_haircut_atomic_reprice": 0.09172943623212082,
+     "queue_haircut_no_reprice": 0.09172943623212038,
+     "reprice_uplift": -1.0658141036401503e-14,
+     "maker_edge_retained_share": 0.562195204427314
+    },
+    "2500": {
+     "taker_only": 16.068104637608776,
+     "qgmf_no_reprice": 16.67132397176284,
+     "qgmf_atomic_reprice": 16.671323971762856,
+     "standard_instant": 17.102215186846703,
+     "queue_haircut_atomic_reprice": 0.025195052826562758,
+     "queue_haircut_no_reprice": 0.025195052826563757,
+     "reprice_uplift": 1.7763568394002505e-14,
+     "maker_edge_retained_share": 0.5833219036384591
+    }
+   }
+  },
+  "dp_vs_gmf_rel_err_1e6": 2.3016980617575955e-16
+ }
+}

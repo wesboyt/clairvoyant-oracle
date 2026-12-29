@@ -72,6 +72,17 @@ KL lock on the known regions caps the non-causal movement at the segment's gain 
 reachable ε-Nash floor. Everything is measured exactly on Kuhn and Leduc poker and a one-player ladder, with
 tabular, hashed and token-shared policies (`filtering/`).
 
+**[QUEUE_GMF_PAPER.md](QUEUE_GMF_PAPER.md): Queue-expanded generalized maximum flow: FIFO execution queues, atomic
+repricing, and print-volume conservation on cross-market event-contract books.**
+
+Closes the maker queue-position limitation noted in WHITEPAPER §5.5 while preserving strict DAG solvability and
+machine-precision agreement (`< 10⁻¹⁵`) between the marginal backward log-DP and `generalized-maxflow`. Expands
+passive resting orders into 7 conservative Markovian remaining-queue buckets across rolling touch-local fixed price
+rungs on both YES and mirror NO ladders, with 1-layer atomic Cancel-Replace reprice arcs, CLOB price-through sweep
+clearing, per-direction `PFILL` print-volume conservation funnels, and non-cash-destroying capacitated forced-action
+regret (`oracle/queue_lattice.py`). Everything is verified by exactness tests (`tests/test_queue_lattice.py`) and
+measured directly on the bundled Kalshi recordings (`tools/bench_queue.py`, `results/queue_benchmark.json`).
+
 ## Usage
 
 ```bash
@@ -84,6 +95,8 @@ python -m oracle regret --tape tape.npz --report results/regret.json
 python -m oracle build  --start 2026-11-12T14:20:00Z --end 2026-11-12T14:50:00Z --step 5 \
        --series KXINX KXNASDAQ100 KXGOLD15M KXSILVER15M KXWTI15M KX30YRRATE15M --out cross.npz
 python -m oracle node   --tape cross.npz --at 2026-11-12T14:29:00Z --stake 100 --horizon 24
+python -m oracle queue  --tape cross.npz --horizon 24 --stakes 1 100 500 2500
+python tools/bench_queue.py                            # reproduce QUEUE_GMF_PAPER.md's tables from data/kalshi
 python tools/make_demo.py                              # rebuild docs/data from the bundled data
 python tacking/experiments/e5_tack.py --quick          # the whitepaper's tacking experiments at T/10
 python filtering/run.py --seeds 6 && python filtering/figures.py   # FILTER_PAPER.md's tables and figures
@@ -116,8 +129,9 @@ definitions), filtered to the markets in those hours. `oracle/klob.py` documents
 oracle/klob.py         klob1 reader
 oracle/books.py        replays every series onto one time grid (books, trades, settlement)
 oracle/lattice.py      the cross-market lattice: dollar nodes, fees, maker and taker arcs, solver arrays
+oracle/queue_lattice.py queue-expanded cross-market lattice (Q-GMF): FIFO queue buckets, atomic repricing, PFILL funnels
 oracle/regret.py       relative regret: backward pass (marginal), generalized max flow (capacitated), outlier scores
-oracle/__main__.py     command line: build, regret, node, demo
+oracle/__main__.py     command line: build, regret, node, queue, demo
 docs/                  browser demo (index.html and exported windows in docs/data)
 tacking/               exact experiments for the whitepaper's section 4
 filtering/             the filter and lock on exact games, results and figures for FILTER_PAPER.md
@@ -128,9 +142,11 @@ third_party/           generalized-maxflow (submodule)
 
 ## Limitations
 
-Maker arcs assume the order was first in queue; `--taker-only` gives a conservative lattice. Books are sampled once
-per layer. YES/NO netting is not modeled. Fees are rounded per contract. Markets without a result in the bundle have
-no settlement arc. See WHITEPAPER §5.5.
+Maker arcs in `oracle/lattice.py` assume the order was first in queue; `--taker-only` gives a conservative lattice,
+and `oracle/queue_lattice.py` (`python -m oracle queue`) replaces instant maker fills with FIFO queue-position buckets,
+rolling touch-local rungs, atomic repricing, and print-volume conservation (see QUEUE_GMF_PAPER.md). Books are sampled
+once per layer. YES/NO netting is not modeled. Fees are rounded per contract. Markets without a result in the bundle
+have no settlement arc. See WHITEPAPER §5.5.
 
 ## License
 
